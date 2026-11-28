@@ -1,5 +1,5 @@
 #-----------------------------------
-# 1. clean all local git worktree
+# 1. clean all local git worktree V1
 #-----------------------------------
 
 Remove all local git worktrees of these repos under ~/ : <repo1>, <repo2>, ...
@@ -27,4 +27,25 @@ Rules:
 Report at the end: what was removed, what was kept and why, which ignored
 files were deleted along with the worktrees, and which branches still hold
 unpushed commits.
+
+
+#-----------------------------------
+# 1. clean all local git worktree V2
+#-----------------------------------
+
+已存成使用者層級的 skill,任何專案都能用:/Users/jliu/.claude/skills/clean-worktrees/SKILL.md
+
+用法:
+
+/clean-worktrees junyiacademy junyi-ops-agent
+/clean-worktrees            # 不帶參數 = 目前所在的 repo
+
+它照這次的流程跑:先逐一檢查,乾淨的直接移除,有未 commit 或未追蹤檔案的留到最後一次問你,本地分支一律保留。我另外補了幾條這次實際遇到的情況:
+
+- repo 名稱打不準時找最接近的(像 skill-factory → skill-factory-1),並在報告裡說明。
+- 名稱前綴相同但其實是獨立 repo 的目錄(像 junyiacademy-terraform)不動,只在報告裡提。
+- 上鎖的 worktree 不移除。
+- 比對 secrets 檔只看 hash 和行數,不印內容。
+
+新的 skill 可能要開新的 session 才會出現在 / 清單裡。我還沒實際跑過這個指令,第一次用時留意一下它的行為是否符合預期。
 
