@@ -43,7 +43,7 @@ unpushed commits.
 它照這次的流程跑:先逐一檢查,乾淨的直接移除,有未 commit 或未追蹤檔案的留到最後一次問你,本地分支一律保留。我另外補了幾條這次實際遇到的情況:
 
 - repo 名稱打不準時找最接近的(像 skill-factory → skill-factory-1),並在報告裡說明。
-- 名稱前綴相同但其實是獨立 repo 的目錄(像 junyiacademy-terraform)不動,只在報告裡提。
+- 名稱前綴相同但其實是獨立 repo 的目錄(像 xxx)不動,只在報告裡提。
 - 上鎖的 worktree 不移除。
 - 比對 secrets 檔只看 hash 和行數,不印內容。
 
