@@ -37,7 +37,7 @@ unpushed commits.
 
 用法:
 
-/clean-worktrees junyiacademy junyi-ops-agent
+/clean-worktrees repo_1 repo_2
 /clean-worktrees            # 不帶參數 = 目前所在的 repo
 
 它照這次的流程跑:先逐一檢查,乾淨的直接移除,有未 commit 或未追蹤檔案的留到最後一次問你,本地分支一律保留。我另外補了幾條這次實際遇到的情況:
