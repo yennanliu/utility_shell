@@ -1,4 +1,135 @@
 #---------------------------------
+# V0
+#---------------------------------
+
+
+# MacBook 防止自動睡眠（Keep Awake）指令速查表
+
+適用於長時間執行開發任務，例如 Claude Code、Codex、Background Agents、大型下載或長時間腳本。
+
+## 1. 啟動：防止 Mac 自動睡眠
+
+```
+# 防止 Mac 因閒置進入睡眠（推薦）
+caffeinate -i
+
+# 防止螢幕自動關閉
+caffeinate -d
+
+# 同時防止 Mac 睡眠與螢幕關閉
+caffeinate -di
+```
+
+## 2. 啟動：設定保持喚醒時間
+
+```
+# 保持喚醒 1 小時
+caffeinate -i -t 3600
+
+# 保持喚醒 2 小時
+caffeinate -i -t 7200
+
+# 保持喚醒 4 小時
+caffeinate -i -t 14400
+
+# 保持喚醒 8 小時
+caffeinate -i -t 28800
+```
+
+## 3. 停止：關閉 Caffeinate
+
+```
+# 方法一：在執行 caffeinate 的 Terminal 按下
+Ctrl + C
+
+# 方法二：從另一個 Terminal 停止所有 caffeinate 程序
+pkill caffeinate
+```
+
+## 4. 檢查：目前執行狀態
+
+```
+# 查看目前執行中的 caffeinate 程序
+pgrep -fl caffeinate
+
+# 查看詳細程序資訊
+ps aux | grep '[c]affeinate'
+```
+
+## 5. 常用指令速查表
+
+| 操作             | 指令                       |
+| -------------- | ------------------------ |
+| 防止 Mac 自動睡眠    | `caffeinate -i`          |
+| 防止螢幕自動關閉       | `caffeinate -d`          |
+| 同時防止 Mac 和螢幕睡眠 | `caffeinate -di`         |
+| 保持喚醒 2 小時      | `caffeinate -i -t 7200`  |
+| 保持喚醒 8 小時      | `caffeinate -i -t 28800` |
+| 檢查執行狀態         | `pgrep -fl caffeinate`   |
+| 停止目前程序         | `Ctrl + C`               |
+| 停止所有程序         | `pkill caffeinate`       |
+
+## 6. 推薦日常使用流程
+
+### Step 1. 啟動
+
+```
+caffeinate -i
+```
+
+讓 Mac 在背景持續執行任務，不因閒置而進入睡眠。
+
+### Step 2. 確認狀態
+
+開啟另一個 Terminal：
+
+```
+pgrep -fl caffeinate
+```
+
+### Step 3. 停止
+
+```
+pkill caffeinate
+```
+
+或回到原本的 Terminal 按 `Ctrl + C`。
+
+## 7. 注意事項
+
+- `caffeinate -i` 允許螢幕正常關閉，但防止系統因閒置而睡眠。
+- 適合長時間執行 Claude Code、Codex、AI Agent 等背景任務。
+- 不需要安裝任何第三方軟體。
+- 長時間使用會增加耗電量及可能的發熱。
+- 不建議長時間讓 MacBook 在電池供電下保持喚醒。
+- 合上 MacBook 上蓋後，`caffeinate -i` 不保證系統持續運作。
+
+## 8. 推薦設定
+
+**日常開發最推薦：**
+
+```
+caffeinate -i
+```
+
+**如果只是需要執行固定時間的任務：**
+
+```
+# 例如：執行 4 小時
+caffeinate -i -t 14400
+```
+
+不需要時記得停止，避免不必要的電力消耗。
+
+補充結合任務執行的指令範例新增前景與背景執行方式整理成一頁快速操作版
+
+
+
+
+
+
+
+#---------------------------------
 # V1
 #---------------------------------
 
@@ -126,8 +257,5 @@ caffeinate -i
 - 螢幕可以關閉，減少耗電。
 - 不需要安裝第三方工具。
 另外，如果你想讓 MacBook 合上螢幕（Close Lid）後也繼續執行任務，caffeinate 本身並不能保證做到這件事，那是另一種情境，通常需要外接電源與螢幕等條件。
-
-
-
 
  
